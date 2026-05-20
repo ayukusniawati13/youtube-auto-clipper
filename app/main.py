@@ -64,6 +64,7 @@ def get_config() -> dict[str, object]:
         "default_num_clips": settings.default_num_clips,
         "default_min_duration_s": settings.default_min_duration_s,
         "default_max_duration_s": settings.default_max_duration_s,
+        "yt_cookies_loaded": settings.yt_cookies_file is not None,
     }
 
 

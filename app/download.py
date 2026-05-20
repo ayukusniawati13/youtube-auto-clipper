@@ -9,6 +9,8 @@ from typing import Any
 
 from yt_dlp import YoutubeDL
 
+from .config import settings
+
 log = logging.getLogger(__name__)
 
 
@@ -36,9 +38,16 @@ def _hook_factory(
     return hook
 
 
+def _base_opts() -> dict[str, Any]:
+    opts: dict[str, Any] = {"quiet": True, "no_warnings": True}
+    if settings.yt_cookies_file is not None:
+        opts["cookiefile"] = str(settings.yt_cookies_file)
+    return opts
+
+
 def probe(url: str) -> dict[str, Any]:
     """Return video metadata without downloading."""
-    opts = {"quiet": True, "no_warnings": True, "skip_download": True}
+    opts = _base_opts() | {"skip_download": True}
     try:
         with YoutubeDL(opts) as ydl:
             info = ydl.extract_info(url, download=False)
@@ -62,13 +71,11 @@ def download_video(
     out_dir.mkdir(parents=True, exist_ok=True)
     out_template = str(out_dir / "video.%(ext)s")
 
-    opts: dict[str, Any] = {
+    opts: dict[str, Any] = _base_opts() | {
         "format": "bestvideo[ext=mp4][height<=720]+bestaudio[ext=m4a]/best[ext=mp4]/best",
         "outtmpl": out_template,
         "merge_output_format": "mp4",
         "noplaylist": True,
-        "quiet": True,
-        "no_warnings": True,
         "progress_hooks": [_hook_factory(progress_cb)],
         "retries": 3,
         "fragment_retries": 3,

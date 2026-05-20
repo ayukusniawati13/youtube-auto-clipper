@@ -47,6 +47,7 @@ Env vars (all optional):
 | `MAX_VIDEO_DURATION_S` | `1800` | Reject videos longer than this (default 30 min) |
 | `CLIP_DIR` | `/tmp/yt-clipper` | Where downloaded videos & generated clips live |
 | `DEFAULT_NUM_CLIPS` | `5` | Default number of clips to produce |
+| `YT_COOKIES_FILE` | _(unset)_ | Path to a Netscape-format cookies.txt for yt-dlp. Required for videos that YouTube now requires sign-in to access (some trailers, age-restricted, etc.). Export from your browser via an extension like "Get cookies.txt LOCALLY". |
 
 ## API
 

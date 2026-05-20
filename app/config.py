@@ -17,6 +17,14 @@ def _int_env(name: str, default: int) -> int:
         return default
 
 
+def _optional_path_env(name: str) -> Path | None:
+    raw = os.environ.get(name)
+    if not raw:
+        return None
+    p = Path(raw).expanduser()
+    return p if p.exists() else None
+
+
 @dataclass(frozen=True)
 class Settings:
     whisper_model: str = os.environ.get("WHISPER_MODEL", "base")
@@ -28,6 +36,9 @@ class Settings:
     default_min_duration_s: int = _int_env("DEFAULT_MIN_DURATION_S", 20)
     default_max_duration_s: int = _int_env("DEFAULT_MAX_DURATION_S", 45)
     job_ttl_s: int = _int_env("JOB_TTL_S", 3600)
+    # Optional Netscape-format cookies file for yt-dlp (e.g. for age-restricted videos
+    # or videos YouTube now requires sign-in to access).
+    yt_cookies_file: Path | None = _optional_path_env("YT_COOKIES_FILE")
 
 
 settings = Settings()
