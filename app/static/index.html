@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>YouTube Auto-Clipper</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>YouTube Auto-Clipper</h1>
+      <p class="subtitle">
+        Paste a YouTube link. The app downloads, transcribes locally with Whisper,
+        scores highlights with audio energy + speech density + keyword hits, and cuts the top clips.
+      </p>
+    </header>
+
+    <section class="card" id="form-card">
+      <form id="job-form">
+        <label for="url">YouTube URL</label>
+        <input
+          type="url"
+          id="url"
+          name="url"
+          placeholder="https://www.youtube.com/watch?v=..."
+          required
+          autocomplete="off"
+        />
+
+        <details class="advanced">
+          <summary>Advanced options</summary>
+          <div class="row">
+            <label>
+              Number of clips
+              <input type="number" id="num_clips" min="1" max="10" value="5" />
+            </label>
+            <label>
+              Min duration (s)
+              <input type="number" id="min_duration" min="10" max="120" value="20" />
+            </label>
+            <label>
+              Max duration (s)
+              <input type="number" id="max_duration" min="15" max="180" value="45" />
+            </label>
+          </div>
+        </details>
+
+        <button type="submit" id="submit-btn">Generate clips</button>
+      </form>
+      <p id="form-error" class="error hidden"></p>
+    </section>
+
+    <section id="status-card" class="card hidden">
+      <h2>Processing</h2>
+      <p class="muted" id="status-meta"></p>
+      <div class="progress">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+      <p id="status-message">Queued…</p>
+    </section>
+
+    <section id="results-card" class="card hidden">
+      <h2 id="results-title">Clips</h2>
+      <p class="muted" id="results-meta"></p>
+      <ul id="clips-list" class="clips-list"></ul>
+    </section>
+
+    <footer>
+      <a href="https://github.com/ayukusniawati13/youtube-auto-clipper" target="_blank" rel="noreferrer">
+        Source on GitHub
+      </a>
+    </footer>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
