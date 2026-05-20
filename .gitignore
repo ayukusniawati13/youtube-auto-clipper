@@ -1,0 +1,36 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# data / outputs
+/tmp/
+data/
+clips/
+*.mp4
+*.mp3
+*.wav
+*.webm
+*.m4a
+!app/static/*
+
+# uv
+uv.lock
+
+# fly
+.fly/
